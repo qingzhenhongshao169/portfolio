@@ -236,6 +236,9 @@
     .arch-tracks li + li { margin-top: 7px; }
     .arch-tracks p { font-size: .88rem; }
     @media (max-width: 740px) { .arch-tracks { grid-template-columns: 1fr; } }
+    .engineering-note { margin-top: 16px; }
+    .engineering-note ul { padding-left: 1.25em; margin: 12px 0 0; }
+    .engineering-note li + li { margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -304,6 +307,11 @@
         </div>
       </div>
       <p class="demo-note">示例内容为虚构数据。官网咨询与聊天留资各有自己的入口。</p>
+      <details class="example engineering-note">
+        <summary>技术实现与踩坑</summary>
+        <ul><li><b>事件怎么进库</b> 浏览器记录页面访问、卡片点击和页面可见时长。咨询提交成功后由服务端另记事件。访问与事件分别保存，重复上报按记录标识去重，可见时长只向上更新。</li>
+<li><b>踩坑</b> 卡片点击和详情访问是不同事件。测试覆盖了点击已发生、详情页没有访问记录的场景，避免转化报表漏掉该条点击。</li></ul>
+      </details>
     </section>
 
     <section id="customer-service" aria-labelledby="customer-service-title">
@@ -379,6 +387,11 @@
         </details>
         <p class="demo-note">预设对话 · 模拟数据</p>
       </div>
+      <details class="example engineering-note">
+        <summary>技术实现与踩坑</summary>
+        <ul><li><b>流式输出</b> 对话使用 SSE 返回结果。服务端先读取会话状态。AI 接待走模型生成流程，等待人工或人工接待中的消息走接待逻辑。</li>
+<li><b>踩坑</b> 通知客服和客服接单是两种状态。等待超时可以重新安排，查看画像或跟进事项只读取上下文。人工接待请求支持去重，普通 AI 消息的重试属于另一条路径。</li></ul>
+      </details>
     </section>
 
     <section class="chapter" id="knowledge" aria-labelledby="knowledge-title">
@@ -395,6 +408,11 @@
         </details>
       </div>
       <p class="demo-note">验收使用管理员、主管和员工三类测试角色，覆盖任务、附件和汇报。</p>
+      <details class="example engineering-note">
+        <summary>技术实现与踩坑</summary>
+        <ul><li><b>召回前过滤</b> 访客候选限定在当前企业已发布、可对外引用的知识。员工侧先按企业身份和部门或用户组授权建立资料候选范围，再在范围内搜索。</li>
+<li><b>踩坑</b> 能查看引用和能下载原文件是不同权限。返回引用及打开原文时仍要校验来源授权，并核对证据版本，避免旧引用在授权变化后仍可使用。</li></ul>
+      </details>
     </section>
     <footer class="case-footer">案例界面与对话均为示意。</footer>
   </main>

@@ -182,3 +182,7 @@ details summary { cursor: pointer; font-weight: 700; }
 .hero-visual--saas img { object-fit: contain; }
 .hero-visual--saas::after { background: linear-gradient(0deg,#0b141de8,transparent 38%); }
 .industrial-scene { width:100%; height: clamp(115px, 15vw, 200px); object-fit:cover; object-position:center 60%; }
+
+.service-preview img { background: #f6f7f6; }
+.evidence img { background: #0b141d; }
+.industrial-scene { background: #10232d; }
