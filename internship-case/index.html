@@ -227,6 +227,15 @@
     }
     .service-map__header h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
     .service-map__section h4 { margin: 0 0 15px; font-size: 22px; line-height: 1.35; }
+    .arch-boundary { padding: 18px; background: var(--light-accent); border-radius: 12px; margin-bottom: 15px; }
+    .arch-boundary h3, .arch-tracks h3 { font-size: 1.08rem; margin: 0 0 8px; }
+    .arch-boundary p, .arch-tracks p { margin: 0; color: var(--muted); }
+    .arch-tracks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .arch-tracks article { min-width: 0; background: #f8f7fc; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+    .arch-tracks ol { padding-left: 1.4em; margin: 12px 0; }
+    .arch-tracks li + li { margin-top: 7px; }
+    .arch-tracks p { font-size: .88rem; }
+    @media (max-width: 740px) { .arch-tracks { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -234,7 +243,7 @@
     <nav class="page-nav wrap" aria-label="案例章节">
       <p><a href="../index.html#internship">作品集</a> · 研发实习</p>
       <ul>
-        <li><a href="#cms">官网 CMS</a></li>
+        <li><a href="#architecture">平台架构</a></li><li><a href="#cms">官网 CMS</a></li>
         <li><a href="#customer-service">对外客服</a></li>
         <li><a href="#knowledge">知识库与协作</a></li>
       </ul>
@@ -244,8 +253,39 @@
   <main class="wrap">
     <section class="intro" aria-labelledby="case-title">
       <p class="meta">企业 AI SaaS · 2026.09–2026.12</p>
-      <h1 id="case-title">从官网发布到客户咨询</h1>
+      <h1 id="case-title">企业 AI SaaS 与官网 CMS</h1>
       <p>我参与企业官网 CMS 的接入，制作了下面的对外客服前端展示，并参与售前到人工接续的联调和验收。对内，我主要负责办公助手、部门协作和工作汇报。</p>
+    </section>
+
+    <section class="chapter architecture" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">平台架构</h2>
+      <p>企业工作台提供统一的登录和租户上下文。FastAPI 承载 SaaS 业务，CMS 以独立服务接入，共同服务于一个企业工作台。</p>
+      <div class="arch-boundary">
+        <h3>共享边界 · 企业身份与授权</h3>
+        <p>管理员进入 CMS 时复用 SaaS 登录，服务端逐请求校验企业管理员权限。员工按角色和部门访问资料，访客通过公开入口访问已发布内容。</p>
+      </div>
+      <div class="arch-tracks">
+        <article>
+          <h3>官网发布与咨询</h3>
+          <ol><li>运营在工作台打开 CMS</li><li>预览、校对并发布专题或 GEO 页面</li><li>访客浏览官网、提交咨询</li><li>CMS 记录事件并关联咨询来源</li></ol>
+          <p>Django / Wagtail · PostgreSQL</p>
+        </article>
+        <article>
+          <h3>知识检索与人工接待</h3>
+          <ol><li>访客从聊天页发起咨询</li><li>检索本企业已发布、可对外引用的资料</li><li>AI 回答或追问信息</li><li>客服接单并查看原对话与跟进事项</li></ol>
+          <p>FastAPI · RAG · OpenSearch</p>
+        </article>
+        <article>
+          <h3>办公助手与部门协作</h3>
+          <ol><li>员工在授权范围内检索资料</li><li>助手给出答案和原文引用</li><li>主管确认任务，员工提交成果</li><li>主管查看进度与站内汇报</li></ol>
+          <p>岗位与部门权限 · 任务和汇报</p>
+        </article>
+      </div>
+      <details class="example handoff">
+        <summary>数据与发布边界</summary>
+        <p>CMS 自行管理页面、素材、咨询和官网事件。SaaS 自行管理会话、知识与协作数据。官网内容发布与客服知识发布分别生效，平台通过企业身份和产品入口串联体验。</p>
+      </details>
+      <p class="demo-note">图中展示模块关系与数据流。咨询归因、人工接待和协作采用不同业务流程。</p>
     </section>
 
     <section class="chapter" id="cms" aria-labelledby="cms-title">

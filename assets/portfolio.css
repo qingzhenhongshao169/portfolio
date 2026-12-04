@@ -177,3 +177,8 @@ details summary { cursor: pointer; font-weight: 700; }
 }
 .service-preview { margin: 14px 18px 0; border: 1px solid #dde5e5; border-radius: 8px; overflow: hidden; }
 .service-preview img { width: 100%; height: auto; }
+
+.hero-visual--saas { background: #f6f7f6; }
+.hero-visual--saas img { object-fit: contain; }
+.hero-visual--saas::after { background: linear-gradient(0deg,#0b141de8,transparent 38%); }
+.industrial-scene { width:100%; height: clamp(115px, 15vw, 200px); object-fit:cover; object-position:center 60%; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="钟隆烁的 AI 工程作品集，收录工业设备分诊、数据质量审核、金融 RAG 与企业 SaaS 实习案例。">
+  <meta name="description" content="钟隆烁的 AI 工程作品集，收录企业 AI SaaS、工业设备分诊、数据质量审核与金融 RAG 案例。">
   <meta name="theme-color" content="#101a23">
   <title>钟隆烁 · AI 工程作品集</title>
   <link rel="stylesheet" href="assets/portfolio.css">
@@ -15,7 +15,7 @@
     <nav class="shell nav" aria-label="作品集导航">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span>钟隆烁<small>AI 工程作品集</small></span></a>
       <div class="nav-links">
-        <a href="#tech-stack">技术栈</a><a href="#industrial">工业分诊</a><a href="#data-quality">数据审核</a><a href="#financial-rag">金融 RAG</a><a href="#internship">实习案例</a>
+        <a href="#tech-stack">技术栈</a><a href="#internship">企业 SaaS</a><a href="#industrial">工业分诊</a><a href="#data-quality">数据审核</a><a href="#financial-rag">金融 RAG</a>
       </div>
       <div class="nav-actions">
         <a class="profile-link" href="https://github.com/qingzhenhongshao169">GitHub</a>
@@ -37,11 +37,11 @@
             <a href="tel:+8618459980496">18459980496</a>
             <a href="mailto:zhonglongshuo@163.com">zhonglongshuo@163.com</a>
           </address>
-          <a class="primary button" href="#industrial">浏览项目</a>
+          <a class="primary button" href="#internship">浏览项目</a>
         </div>
-        <figure class="hero-visual">
-          <img src="assets/industrial-cover.webp" width="1440" height="960" alt="用于说明工业故障分诊场景的精密加工设备示意图" fetchpriority="high">
-          <div class="photo-caption"><span></span><div>工业设备故障分诊<small>AI4I 2020 模拟工况 · 场景示意</small></div></div>
+        <figure class="hero-visual hero-visual--saas">
+          <img src="assets/customer-service-preview.webp" width="1080" height="762" alt="企业 AI SaaS 的对外客服流程演示" fetchpriority="high">
+          <div class="photo-caption"><span></span><div>企业 AI SaaS<small>官网 CMS · 知识检索 · 客服与办公协作</small></div></div>
         </figure>
       </div>
     </section>
@@ -55,6 +55,36 @@
           <div><h3>模型与数据</h3><ul><li>LightGBM</li><li>SHAP</li><li>Pandas</li><li>数据质量规则</li></ul></div>
           <div><h3>工程与交付</h3><ul><li>FastAPI</li><li>Docker</li><li>pytest</li><li>GitHub Pages</li></ul></div>
         </div>
+      </div>
+    </section>
+
+    <section class="project internship" id="internship" aria-labelledby="intern-title">
+      <div class="shell">
+        <div class="project-grid reveal">
+          <div class="project-copy">
+            <p class="eyebrow"><span></span>研发实习 · 2026.09–2026.12</p>
+            <h2 id="intern-title">企业 AI SaaS</h2>
+            <p>同一个企业工作台里，运营管理官网和知识，访客通过官网或聊天咨询，员工进行检索与协作。我主要负责对内助手和任务汇报，参与 CMS 接入及售前转人工联调，制作了客服前端展示。</p>
+            <dl class="metrics">
+              <div><dt>办公协作验收</dt><dd>3 <small>类测试角色</small></dd></div>
+              <div><dt>CMS 用例覆盖</dt><dd>4 <small>类访客事件</small></dd></div>
+            </dl>
+            <p class="small">管理员、主管、员工参与协作验证。CMS 检查访问、可见停留、卡片点击和咨询提交。</p>
+            <a class="text-link" href="internship-case/index.html#architecture">查看完整架构与案例</a>
+          </div>
+          <div class="demo internship-demo">
+            <header class="demo-head"><span class="window-dot"></span><h3>企业工作台示意</h3><span class="stamp">模拟数据</span></header>
+            <figure class="service-preview"><img src="assets/customer-service-preview.webp" width="1080" height="762" loading="lazy" alt="对外 AI 客服前端作品截图，展示发布知识、AI 接待、人工跟进和运营复盘"></figure>
+            <nav class="intern-links" aria-label="实习案例细节">
+              <a href="internship-case/index.html#cms"><span><b>官网 CMS</b><small>从编辑预览到专题发布</small></span></a>
+              <a href="internship-case/index.html#customer-service"><span><b>对外客服</b><small>从 AI 接待到人工跟进</small></span></a>
+              <a href="internship-case/index.html#knowledge"><span><b>知识库与协作</b><small>按角色查看资料与任务</small></span></a>
+            </nav>
+          </div>
+        </div>
+        <ol class="flow reveal" aria-label="企业 SaaS 架构概览">
+          <li><b>统一工作台</b><span>企业身份 · 角色权限</span></li><li><b>官网 CMS</b><span>专题发布 · 咨询归因</span></li><li><b>对外 AI 客服</b><span>公开知识检索 · 人工接待</span></li><li><b>对内办公助手</b><span>授权检索 · 任务与汇报</span></li>
+        </ol>
       </div>
     </section>
 
@@ -74,6 +104,7 @@
           </div>
           <div class="demo industrial-demo" data-demo="industrial">
             <header class="demo-head"><span class="window-dot"></span><h3>散热异常 · 工单演示</h3><span class="stamp">预设样例</span></header>
+            <img class="industrial-scene" src="assets/industrial-cover.webp" width="1440" height="960" loading="lazy" alt="工业加工设备场景示意">
             <div class="industrial-body">
               <div class="gauge" role="img" aria-label="单条示例的校准概率为 90.04%"><b>90.04<span>%</span></b></div>
               <div class="demo-content">
@@ -162,36 +193,6 @@
           </div>
           <p class="small">这组语料中，BM25 召回率最高，重排的前五名排序质量最好，代价是 CPU 检索延迟更高。</p>
         </details>
-      </div>
-    </section>
-
-    <section class="project internship" id="internship" aria-labelledby="intern-title">
-      <div class="shell">
-        <div class="project-grid reveal">
-          <div class="project-copy">
-            <p class="eyebrow"><span></span>研发实习 · 2026.09–2026.12</p>
-            <h2 id="intern-title">企业 AI SaaS</h2>
-            <p>我主要负责对内办公助手、部门协作和汇报，参与官网 CMS 的接入，并制作对外客服前端展示。</p>
-            <dl class="metrics">
-              <div><dt>办公协作验收</dt><dd>3 <small>类测试角色</small></dd></div>
-              <div><dt>CMS 用例覆盖</dt><dd>4 <small>类访客事件</small></dd></div>
-            </dl>
-            <p class="small">管理员、主管、员工参与协作验证。CMS 检查访问、可见停留、卡片点击和咨询提交。</p>
-            <a class="text-link" href="internship-case/index.html">打开完整实习案例</a>
-          </div>
-          <div class="demo internship-demo">
-            <header class="demo-head"><span class="window-dot"></span><h3>企业工作台示意</h3><span class="stamp">模拟数据</span></header>
-            <figure class="service-preview"><img src="assets/customer-service-preview.webp" width="1080" height="762" loading="lazy" alt="对外 AI 客服前端作品截图，展示发布知识、AI 接待、人工跟进和运营复盘"></figure>
-            <nav class="intern-links" aria-label="实习案例细节">
-              <a href="internship-case/index.html#cms"><span><b>官网 CMS</b><small>从编辑预览到专题发布</small></span></a>
-              <a href="internship-case/index.html#customer-service"><span><b>对外客服</b><small>从 AI 接待到人工跟进</small></span></a>
-              <a href="internship-case/index.html#knowledge"><span><b>知识库与协作</b><small>按角色查看资料与任务</small></span></a>
-            </nav>
-          </div>
-        </div>
-        <ol class="flow reveal" aria-label="企业 SaaS 功能流程示意">
-          <li><b>企业工作台</b><span>内容和资料管理</span></li><li><b>权限与校对</b><span>角色授权 · 人工确认</span></li><li><b>官网及客服</b><span>专题发布 · AI 接待</span></li><li><b>后续跟进</b><span>人工接续 · 查看归因</span></li>
-        </ol>
       </div>
     </section>
 
