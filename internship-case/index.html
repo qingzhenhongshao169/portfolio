@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业 AI SaaS · 研发实习案例</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18192e;
+      --muted: #5a5c70;
+      --paper: #f8f7fb;
+      --panel: #fff;
+      --rule: #dddbe8;
+      --accent: #523bbb;
+      --light-accent: #ede8ff;
+      font: 16px/1.65 "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .page-nav p, .page-nav ul { margin: 0; }
+    .page-nav ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 6px 22px; }
+    .page-nav a { color: var(--ink); }
+    .intro { max-width: 780px; padding: clamp(32px, 7vw, 82px) 0 24px; }
+    .meta { margin: 0; color: var(--accent); font-weight: 650; }
+    h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+    .intro h1 { margin: 10px 0 16px; font-size: clamp(36px, 7vw, 72px); letter-spacing: -.05em; }
+    .intro > p:last-child { margin-bottom: 0; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
+    .chapter {
+      padding: clamp(22px, 4vw, 44px);
+      margin-block: 20px;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+    }
+    .chapter h2 { margin: 0 0 10px; font-size: clamp(24px, 3.1vw, 34px); }
+    .chapter > p { margin: 0 0 20px; color: var(--muted); }
+    .chapter > p:last-child { margin-bottom: 0; }
+    .chapter p.demo-note { margin: 18px 0 0; font-size: .875rem; color: var(--muted); }
+    .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .example { padding: 18px; background: #f8f7fc; border: 1px solid var(--rule); border-radius: 14px; }
+    .example h3 { margin: 0 0 6px; font-size: 1rem; }
+    .example p { margin: 4px 0 0; color: var(--muted); }
+    .example summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    .lead-in { margin-block: 34px 0; }
+    .lead-in h2 { margin-bottom: 10px; }
+    .lead-in p { color: var(--muted); margin: 0; }
+    .handoff { margin-top: 14px; }
+    .message { padding: 8px 12px; border-radius: 8px; background: var(--light-accent); color: var(--ink); }
+    .case-footer { padding-block: 4px 26px; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 24px); }
+      .examples { grid-template-columns: 1fr; }
+      .page-nav ul { column-gap: 15px; font-size: .9rem; }
+    }
+
+  .service-map {
+    --ink: #171717;
+    --muted: #515151;
+    --line: #dedede;
+    --surface: #f6f6f6;
+    --white: #fff;
+    container: service-map / inline-size;
+    box-sizing: border-box;
+    max-width: 1160px;
+    margin: 24px auto;
+    padding: clamp(20px, 4vw, 50px);
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    font: 400 17px/1.65 "Geist", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .service-map *, .service-map *::before, .service-map *::after { box-sizing: border-box; }
+  .service-map :is(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; }
+  .service-map__header {
+    padding: clamp(8px, 2vw, 24px) 0 clamp(22px, 4vw, 40px);
+    border-bottom: 1px solid var(--line);
+  }
+  .service-map__header h1 {
+    font-size: clamp(35px, 5.5vw, 64px);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+  }
+  .service-map__header p { margin-top: 12px; color: var(--muted); font-size: clamp(17px, 2.1vw, 22px); }
+  .service-map__section { margin-top: 28px; }
+  .service-map__section h2 { font-size: 22px; line-height: 1.35; margin-bottom: 15px; }
+  .service-map__flow, .service-map__channels {
+    display: grid;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .service-map__flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .service-map__flow > li { position: relative; min-width: 0; }
+  .service-map__flow > li:not(:last-child)::after {
+    position: absolute;
+    z-index: 1;
+    top: 66px;
+    right: -25px;
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font: 700 15px/1 system-ui, sans-serif;
+    content: "→";
+    pointer-events: none;
+  }
+  .service-map__step {
+    min-width: 0;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--surface);
+  }
+  .service-map__step summary {
+    position: relative;
+    cursor: pointer;
+    list-style: none;
+    padding: 17px 18px 18px;
+    border-radius: 16px;
+  }
+  @media (hover: hover) {
+    .service-map__step summary:hover { background: #ededed; }
+  }
+  .service-map__step summary::-webkit-details-marker { display: none; }
+  .service-map__step summary::after {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    font-size: 20px;
+    line-height: 1;
+    content: "+";
+  }
+  .service-map__step[open] summary::after { content: "−"; }
+  .service-map__step-index {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--white);
+    font: 650 13px/1 "Geist", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .service-map__step summary strong { display: block; margin-top: 13px; font-size: 22px; line-height: 1.3; }
+  .service-map__step-summary { display: block; margin-top: 8px; color: var(--muted); }
+  .service-map__step ul {
+    margin: 0 18px 16px;
+    padding: 10px 0 0 1.1em;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .service-map__step li + li { margin-top: 5px; }
+  .service-map p.service-map__loop {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .service-map__loop strong { color: var(--ink); margin-right: .4em; }
+  .service-map__channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-map__channels > div { border: 1px solid var(--line); border-radius: 15px; padding: 16px 18px; }
+  .service-map__channels dt { font-size: 20px; font-weight: 700; }
+  .service-map__channels dd { margin-top: 5px; color: var(--muted); }
+  .service-map p.service-map__guard {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .service-map__guard strong { color: var(--ink); margin-right: .5em; }
+  .service-map__step summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @container service-map (max-width: 790px) {
+    .service-map__flow { grid-template-columns: 1fr; }
+    .service-map__flow > li:not(:last-child)::after {
+      display: grid;
+      top: auto;
+      right: auto;
+      left: 23px;
+      bottom: -25px;
+      content: "↓";
+    }
+  }
+  @container service-map (max-width: 490px) {
+    .service-map__channels { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .service-map { margin: 10px auto; border-radius: 17px; }
+  }
+
+    .service-map {
+      --ink: #24203d;
+      --muted: #5a5c70;
+      --line: #dddbe8;
+      --surface: #f8f7fc;
+      margin-top: 14px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      font: inherit;
+    }
+    .service-map__header h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
+    .service-map__section h4 { margin: 0 0 15px; font-size: 22px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="page-nav wrap" aria-label="案例章节">
+      <p><a href="../index.html#internship">作品集</a> · 研发实习</p>
+      <ul>
+        <li><a href="#cms">官网 CMS</a></li>
+        <li><a href="#customer-service">对外客服</a></li>
+        <li><a href="#knowledge">知识库与协作</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="case-title">
+      <p class="meta">企业 AI SaaS · 2026.09–2026.12</p>
+      <h1 id="case-title">从官网发布到客户咨询</h1>
+      <p>我参与企业官网 CMS 的接入，制作了下面的对外客服前端展示，并参与售前到人工接续的联调和验收。对内，我主要负责办公助手、部门协作和工作汇报。</p>
+    </section>
+
+    <section class="chapter" id="cms" aria-labelledby="cms-title">
+      <h2 id="cms-title">官网 CMS</h2>
+      <p>运营在企业工作台编辑和预览内容，确认后发布到官网。访客可从官网浏览产品与专题，或提交咨询。</p>
+      <div class="examples">
+        <div class="example">
+          <h3>运营侧 · 发布预览</h3>
+          <p>专题《办公台灯选型指南》</p>
+          <p>检查产品参数、常见问题和咨询入口后发布。</p>
+        </div>
+        <div class="example">
+          <h3>访客侧 · 官网专题</h3>
+          <p>按使用场景查看选型建议。</p>
+          <p>对专题有疑问时，可选择提交官网咨询。</p>
+        </div>
+      </div>
+      <p class="demo-note">示例内容为虚构数据。官网咨询与聊天留资各有自己的入口。</p>
+    </section>
+
+    <section id="customer-service" aria-labelledby="customer-service-title">
+      <header class="lead-in">
+        <h2 id="customer-service-title">对外客服</h2>
+        <p>展开流程中的任一步，查看资料发布、AI 接待、人工跟进和运营复盘各自做了什么。</p>
+      </header>
+<section class="service-map" aria-labelledby="service-map-title">
+  <header class="service-map__header">
+    <h3 id="service-map-title">从公开知识到销售跟进</h3>
+    
+  </header>
+  <section class="service-map__section" aria-labelledby="service-flow-title">
+    <h4 id="service-flow-title">客户服务主流程</h4>
+    <ol class="service-map__flow">
+      <li>
+        <details class="service-map__step">
+          <summary><span class="service-map__step-index" aria-hidden="true">01</span><strong>发布知识</strong><span class="service-map__step-summary">企业把审核通过的公开资料发布给 AI 客服使用。</span></summary>
+          <ul><li>开启对外客户服务权限</li><li>设置公开范围，完成索引后发布</li></ul>
+        </details>
+      </li>
+      <li>
+        <details class="service-map__step">
+          <summary><span class="service-map__step-index" aria-hidden="true">02</span><strong>AI 接待</strong><span class="service-map__step-summary">访客在企业聊天页提问，AI 检索已发布资料并作答。</span></summary>
+          <ul><li>结合当前对话理解需求</li><li>按需展示产品与资料，信息不足时追问</li></ul>
+        </details>
+      </li>
+      <li>
+        <details class="service-map__step">
+          <summary><span class="service-map__step-index" aria-hidden="true">03</span><strong>人工跟进</strong><span class="service-map__step-summary">客户可申请人工或留资，客服带着对话上下文接手。</span></summary>
+          <ul><li>客服在工作台接单或转交</li><li>销售记录客户需求与跟进进度</li></ul>
+        </details>
+      </li>
+      <li>
+        <details class="service-map__step">
+          <summary><span class="service-map__step-index" aria-hidden="true">04</span><strong>运营复盘</strong><span class="service-map__step-summary">企业整理常见问题、回答反馈与转化数据。</span></summary>
+          <ul><li>定位资料缺口和待改话术</li><li>校对后重新发布公开知识</li></ul>
+        </details>
+      </li>
+    </ol>
+    <p class="service-map__loop"><strong>↺ 复盘回路</strong>发现资料缺口后，补充并重新发布知识。</p>
+  </section>
+  <section class="service-map__section" aria-labelledby="service-channels-title">
+    <h4 id="service-channels-title">客户从哪里进入</h4>
+    <dl class="service-map__channels">
+      <div>
+        <dt>企业客户聊天页</dt>
+        <dd>AI 问答、留资和人工接待，客服可在工作台查看会话。</dd>
+      </div>
+      <div>
+        <dt>CMS 企业官网</dt>
+        <dd>展示产品、HTML 专题与 GEO 页面。访客也可以通过官网留言或询价。</dd>
+      </div>
+    </dl>
+  </section>
+  <p class="service-map__guard"><strong>权限边界</strong>对外客服使用审核后公开的资料，人工接待按企业授权查看会话。</p>
+</section>
+      <div class="chapter" aria-labelledby="conversation-title">
+        <h3 id="conversation-title">对话示例 · 台灯选型</h3>
+        <div class="examples">
+          <div class="example">
+            <h3>访客</h3>
+            <p class="message">我晚上在家看书，想看看有哪些亮度选项。</p>
+          </div>
+          <div class="example">
+            <h3>选购助手</h3>
+            <p class="message">示例款支持三档亮度。您想优先了解桌面摆放，还是供电方式？</p>
+          </div>
+        </div>
+        <details class="example handoff">
+          <summary>查看人工跟进示例</summary>
+          <p>访客请求选型协助后，销售接手时可看到此前的聊天记录和关注点：夜间阅读、亮度选项、桌面摆放。</p>
+        </details>
+        <p class="demo-note">预设对话 · 模拟数据</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="knowledge" aria-labelledby="knowledge-title">
+      <h2 id="knowledge-title">知识库与部门协作</h2>
+      <p>办公助手按岗位和部门权限检索资料，回答附原文引用。主管确认派发任务后，员工提交文字或附件，主管查看进度与汇报。</p>
+      <div class="examples">
+        <details class="example">
+          <summary>访客可以查看什么</summary>
+          <p>已审核并允许对外发布的产品介绍。</p>
+        </details>
+        <details class="example">
+          <summary>员工可以查看什么</summary>
+          <p>在岗位和部门授权范围内检索任务资料，并打开回答引用的原文。</p>
+        </details>
+      </div>
+      <p class="demo-note">验收使用管理员、主管和员工三类测试角色，覆盖任务、附件和汇报。</p>
+    </section>
+    <footer class="case-footer">案例界面与对话均为示意。</footer>
+  </main>
+</body>
+</html>
