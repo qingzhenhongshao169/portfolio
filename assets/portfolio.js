@@ -36,7 +36,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 }
 
 const navLinks = [...document.querySelectorAll('.nav-links a')];
-const projects = navLinks.map((link) => document.querySelector(link.hash));
+const sections = navLinks.map((link) => document.querySelector(link.hash));
 const progress = document.querySelector('.reading-progress');
 let framePending = false;
 
@@ -44,7 +44,7 @@ function syncNavigation() {
   const height = document.documentElement.scrollHeight - innerHeight;
   progress.style.transform = 'scaleX(' + (height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0) + ')';
   const anchor = innerHeight * .34;
-  const active = projects.findLastIndex((section) => section.getBoundingClientRect().top <= anchor);
+  const active = sections.findLastIndex((section) => section.getBoundingClientRect().top <= anchor);
   navLinks.forEach((link, index) => {
     if (index === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

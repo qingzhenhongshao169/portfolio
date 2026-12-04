@@ -12,12 +12,15 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-header">
-    <nav class="shell nav" aria-label="作品集项目">
+    <nav class="shell nav" aria-label="作品集导航">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span>钟隆烁<small>AI 工程作品集</small></span></a>
       <div class="nav-links">
-        <a href="#industrial">工业分诊</a><a href="#data-quality">数据审核</a><a href="#financial-rag">金融 RAG</a><a href="#internship">实习案例</a>
+        <a href="#tech-stack">技术栈</a><a href="#industrial">工业分诊</a><a href="#data-quality">数据审核</a><a href="#financial-rag">金融 RAG</a><a href="#internship">实习案例</a>
       </div>
-      <a class="profile-link" href="https://github.com/qingzhenhongshao169">GitHub</a>
+      <div class="nav-actions">
+        <a class="profile-link" href="https://github.com/qingzhenhongshao169">GitHub</a>
+        <a class="resume-link" href="assets/resume.pdf" download="钟隆烁_AI应用开发简历.pdf" aria-label="下载简历 PDF">简历 PDF</a>
+      </div>
     </nav>
     <div class="reading-progress" aria-hidden="true"></div>
   </header>
@@ -26,15 +29,32 @@
     <section class="hero" id="top">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span>钟隆烁 · 山东财经大学统计学</p>
+          <p class="eyebrow"><span></span>2028 届 · 山东财经大学 · 统计学</p>
+          <p class="hero-intent"><strong>求职意向</strong> AI 应用开发 / Agent 工程师 / 产品</p>
           <h1>AI 应用<br><em>与工程实践</em></h1>
           <p class="hero-description">从传感器信号、业务表格到金融文档，把模型输出接入可追溯、可人工复核的工作流。</p>
+          <address class="hero-contact">
+            <a href="tel:+8618459980496">18459980496</a>
+            <a href="mailto:zhonglongshuo@163.com">zhonglongshuo@163.com</a>
+          </address>
           <a class="primary button" href="#industrial">浏览项目</a>
         </div>
         <figure class="hero-visual">
           <img src="assets/industrial-cover.webp" width="1440" height="960" alt="用于说明工业故障分诊场景的精密加工设备示意图" fetchpriority="high">
           <div class="photo-caption"><span></span><div>工业设备故障分诊<small>AI4I 2020 模拟工况 · 场景示意</small></div></div>
         </figure>
+      </div>
+    </section>
+
+    <section class="tech-stack" id="tech-stack" aria-labelledby="tech-title">
+      <div class="shell">
+        <h2 id="tech-title">核心技术栈 / 工程能力</h2>
+        <div class="tech-groups">
+          <div><h3>Agent 与编排</h3><ul><li>LangGraph</li><li>SQLite 检查点</li><li>人工复核</li></ul></div>
+          <div><h3>检索与评测</h3><ul><li>FAISS</li><li>BM25</li><li>CrossEncoder</li><li>Recall@5 / nDCG@5</li></ul></div>
+          <div><h3>模型与数据</h3><ul><li>LightGBM</li><li>SHAP</li><li>Pandas</li><li>数据质量规则</li></ul></div>
+          <div><h3>工程与交付</h3><ul><li>FastAPI</li><li>Docker</li><li>pytest</li><li>GitHub Pages</li></ul></div>
+        </div>
       </div>
     </section>
 
@@ -84,8 +104,8 @@
               <div><dt>样例行 R012</dt><dd>500 <small>收入</small></dd></div>
               <div><dt>同一行原始值</dt><dd>900 <small>成本</small></dd></div>
             </dl>
-            <p class="small">样例命中「成本不应高于收入」。简历版本记录 11 项自动化测试。</p>
-            <a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project">查看项目源码</a>
+            <p class="small">样例命中「成本不应高于收入」。11 项自动化测试通过（覆盖跨字段校验、异常定位与断点恢复）。</p>
+            <div class="project-links"><a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project">数据审核源码</a><a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project/blob/main/tests/test_reports_workflow.py">复核与恢复测试</a></div>
           </div>
           <div class="demo audit-demo" data-demo="audit">
             <header class="demo-head"><span class="window-dot"></span><h3>业务表审核</h3><span class="stamp">预设样例</span></header>
@@ -115,7 +135,7 @@
               <div><dt>重排后的 nDCG@5</dt><dd>86.70<small>%</small></dd></div>
             </dl>
             <p class="small">7 份公开资料，647 个片段。CPU 离线评测，P95 只统计检索。</p>
-            <a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project-1">查看项目源码</a>
+            <div class="project-links"><a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project-1">金融 RAG 源码</a><a class="text-link" href="https://github.com/qingzhenhongshao169/agent-project-1/blob/main/docs/benchmark.md">检索评测报告</a></div>
           </div>
           <div class="demo rag-demo">
             <header class="demo-head"><span class="window-dot"></span><h3>证据问答 · 锁定题样例</h3></header>
